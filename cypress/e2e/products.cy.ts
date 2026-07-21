@@ -36,4 +36,26 @@ describe("CRUD de produtos", () => {
     cy.reload();
     cy.contains("Produto persistente").should("be.visible");
   });
+
+  it("adiciona 10 produtos", () => {
+    const products = Array.from({ length: 10 }, (_, index) => ({
+      name: `Produto Cypress ${index + 1}`,
+      category: "Teste automatizado",
+      price: `${10 + index}.90`,
+      stock: `${index + 1}`,
+    }));
+
+    products.forEach((product) => {
+      cy.get("[data-cy=name]").type(product.name);
+      cy.get("[data-cy=category]").type(product.category);
+      cy.get("[data-cy=price]").type(product.price);
+      cy.get("[data-cy=stock]").type(product.stock);
+      cy.get("[data-cy=save]").click();
+    });
+
+    cy.get("[data-cy=product-row]").should("have.length", 13);
+    products.forEach((product) => {
+      cy.contains("[data-cy=product-row]", product.name).should("be.visible");
+    });
+  });
 });
